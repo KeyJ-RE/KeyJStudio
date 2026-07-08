@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REPACK VAULT — Репаки и релизы игр</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  :root {
+    --bg: #07070d;
+    --bg-2: #0d0d18;
+    --card: rgba(20, 20, 35, 0.6);
+    --border: rgba(139, 92, 246, 0.2);
+    --text: #e5e7eb;
+    --text-dim: #9ca3af;
+    --accent: #8b5cf6;
+    --accent-2: #06b6d4;
+    --accent-3: #ec4899;
+    --glow: 0 0 40px rgba(139, 92, 246, 0.4);
+  }
+  
+  html { scroll-behavior: smooth; }
+  
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+  
+  /* Анимированный фон */
+  .bg-gradient {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+      radial-gradient(circle at 20% 10%, rgba(139, 92, 246, 0.15) 0%, transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(6, 182, 212, 0.12) 0%, transparent 40%),
+      radial-gradient(circle at 50% 100%, rgba(236, 72, 153, 0.08) 0%, transparent 50%),
+      var(--bg);
+  }
+  
+  .bg-grid {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-image:
+      linear-gradient(rgba(139, 92, 246, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(139, 92, 246, 0.05) 1px, transparent 1px);
+    background-size: 50px 50px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+  }
+  
+  /* Навигация */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(20px);
+    background: rgba(7, 7, 13, 0.7);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 0;
+  }
+  
+  .nav-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .logo {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 22px;
+    letter-spacing: 2px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .logo-icon {
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    box-shadow: var(--glow);
+    font-size: 18px;
+  }
+  
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+  
+  .nav-links a {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 14px;
+    transition: color 0.3s;
+    position: relative;
+  }
+  
+  .nav-links a:hover { color: var(--text); }
+  
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    transition: width 0.3s;
+  }
+  
+  .nav-links a:hover::after { width: 100%; }
+  
+  /* Hero */
+  .hero {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 100px 24px 80px;
+    text-align: center;
+    position: relative;
+  }
+  
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: rgba(139, 92, 246, 0.1);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    font-size: 13px;
+    color: var(--accent);
+    margin-bottom: 24px;
+    animation: fadeInUp 0.6s ease;
+  }
+  
+  .pulse-dot {
+    width: 8px;
+    height: 8px;
+    background: #10b981;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #10b981;
+    animation: pulse 2s infinite;
+  }
+  
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+  
+  .hero h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(40px, 7vw, 88px);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -2px;
+    margin-bottom: 24px;
+    background: linear-gradient(135deg, #fff 0%, #8b5cf6 50%, #06b6d4 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: fadeInUp 0.8s ease;
+  }
+  
+  .hero p {
+    font-size: 18px;
+    color: var(--text-dim);
+    max-width: 640px;
+    margin: 0 auto 40px;
+    animation: fadeInUp 1s ease;
+  }
+  
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    flex-wrap: wrap;
+    margin-top: 50px;
+    animation: fadeInUp 1.2s ease;
+  }
+  
+  .stat {
+    text-align: center;
+  }
+  
+  .stat-value {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 36px;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .stat-label {
+    font-size: 13px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 4px;
+  }
+  
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  /* Секция каталога */
+  .catalog {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 40px 24px 100px;
+  }
+  
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  
+  .section-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  
+  .section-title::before {
+    content: '';
+    width: 4px;
+    height: 28px;
+    background: linear-gradient(180deg, var(--accent), var(--accent-2));
+    border-radius: 2px;
+  }
+  
+  /* Фильтры и поиск */
+  .controls {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
+  }
+  
+  .search-box {
+    flex: 1;
+    min-width: 240px;
+    position: relative;
+  }
+  
+  .search-box input {
+    width: 100%;
+    padding: 14px 18px 14px 48px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--text);
+    font-size: 15px;
+    font-family: inherit;
+    transition: all 0.3s;
+    backdrop-filter: blur(10px);
+  }
+  
+  .search-box input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
+  }
+  
+  .search-box::before {
+    content: '🔍';
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 16px;
+    opacity: 0.6;
+  }
+  
+  .filter-chips {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  
+  .chip {
+    padding: 12px 20px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    color: var(--text-dim);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+    backdrop-filter: blur(10px);
+    font-family: inherit;
+  }
+  
+  .chip:hover {
+    color: var(--text);
+    border-color: var(--accent);
+  }
+  
+  .chip.active {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 4px 20px rgba(139, 92, 246, 0.4);
+  }
+  
+  /* Сетка игр */
+  .games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+  }
+  
+  .game-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(10px);
+    position: relative;
+    animation: fadeInUp 0.6s ease backwards;
+  }
+  
+  .game-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--accent);
+    box-shadow: 0 20px 60px rgba(139, 92, 246, 0.25);
+  }
+  
+  .game-cover {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .game-cover::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 40%, rgba(7, 7, 13, 0.95) 100%);
+  }
+  
+  .game-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 5px 10px;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    z-index: 2;
+  }
+  
+  .game-badge.new { color: #10b981; border-color: rgba(16, 185, 129, 0.4); }
+  .game-badge.hot { color: #f59e0b; border-color: rgba(245, 158, 11, 0.4); }
+  .game-badge.update { color: var(--accent-2); border-color: rgba(6, 182, 212, 0.4); }
+  
+  .game-info {
+    padding: 20px;
+  }
+  
+  .game-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+  
+  .game-meta {
+    display: flex;
+    gap: 12px;
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  
+  .game-meta span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  
+  .game-tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  
+  .tag {
+    padding: 3px 8px;
+    background: rgba(139, 92, 246, 0.1);
+    border: 1px solid rgba(139, 92, 246, 0.2);
+    border-radius: 4px;
+    font-size: 11px;
+    color: var(--accent);
+  }
+  
+  .game-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  
+  .game-size {
+    font-size: 13px;
+    color: var(--text-dim);
+    font-weight: 500;
+  }
+  
+  .btn-download {
+    padding: 8px 16px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    border: none;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: inherit;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  
+  .btn-download:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 20px rgba(139, 92, 246, 0.5);
+  }
+  
+  /* Модальное окно */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(8px);
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    animation: fadeIn 0.3s;
+  }
+  
+  .modal-overlay.active { display: flex; }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  
+  .modal {
+    max-width: 720px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: linear-gradient(180deg, rgba(20, 20, 35, 0.95), rgba(13, 13, 24, 0.95));
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    backdrop-filter: blur(20px);
+    animation: modalIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  @keyframes modalIn {
+    from { opacity: 0; transform: scale(0.9) translateY(20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  
+  .modal-cover {
+    width: 100%;
+    aspect-ratio: 21 / 9;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    border-radius: 20px 20px 0 0;
+  }
+  
+  .modal-cover::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 30%, rgba(13, 13, 24, 1) 100%);
+    border-radius: 20px 20px 0 0;
+  }
+  
+  .modal-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 40px;
+    height: 40px;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    color: #fff;
+    font-size: 20px;
+    cursor: pointer;
+    z-index: 2;
+    transition: all 0.3s;
+  }
+  
+  .modal-close:hover {
+    background: var(--accent);
+    transform: rotate(90deg);
+  }
+  
+  .modal-body {
+    padding: 0 32px 32px;
+    margin-top: -60px;
+    position: relative;
+    z-index: 2;
+  }
+  
+  .modal-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  
+  .modal-subtitle {
+    color: var(--text-dim);
+    margin-bottom: 24px;
+    font-size: 14px;
+  }
+  
+  .modal-info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+  
+  .info-item-label {
+    font-size: 11px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+  
+  .info-item-value {
+    font-weight: 600;
+    font-size: 15px;
+  }
+  
+  .modal-description {
+    color: var(--text-dim);
+    margin-bottom: 24px;
+    line-height: 1.7;
+  }
+  
+  .modal-features {
+    margin-bottom: 28px;
+  }
+  
+  .modal-features h3 {
+    font-size: 16px;
+    margin-bottom: 12px;
+    color: var(--text);
+  }
+  
+  .modal-features ul {
+    list-style: none;
+  }
+  
+  .modal-features li {
+    padding: 8px 0;
+    color: var(--text-dim);
+    padding-left: 24px;
+    position: relative;
+    font-size: 14px;
+  }
+  
+  .modal-features li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: bold;
+  }
+  
+  .modal-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  
+  .btn-primary, .btn-secondary {
+    padding: 14px 28px;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: inherit;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    justify-content: center;
+  }
+  
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff;
+  }
+  
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(139, 92, 246, 0.5);
+  }
+  
+  .btn-secondary {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+  
+  .btn-secondary:hover {
+    border-color: var(--accent);
+    background: rgba(139, 92, 246, 0.1);
+  }
+  
+  /* Футер */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 40px 24px;
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 14px;
+  }
+  
+  footer .logo {
+    justify-content: center;
+    margin-bottom: 12px;
+    font-size: 18px;
+  }
+  
+  footer p { margin-bottom: 6px; }
+  
+  .disclaimer {
+    max-width: 720px;
+    margin: 20px auto 0;
+    padding: 16px;
+    background: rgba(245, 158, 11, 0.05);
+    border: 1px solid rgba(245, 158, 11, 0.2);
+    border-radius: 10px;
+    font-size: 12px;
+    color: #fbbf24;
+  }
+  
+  /* Адаптив */
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+    .hero { padding: 60px 24px 40px; }
+    .hero-stats { gap: 30px; }
+    .modal-body { padding: 0 20px 24px; }
+    .modal-title { font-size: 24px; }
+  }
+  
+  /* Скроллбар */
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--accent), var(--accent-2));
+    border-radius: 5px;
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-gradient"></div>
+<div class="bg-grid"></div>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo">
+      <div class="logo-icon">⚡</div>
+      REPACK VAULT
+    </div>
+    <ul class="nav-links">
+      <li><a href="#catalog">Каталог</a></li>
+      <li><a href="#about">О проекте</a></li>
+      <li><a href="https://github.com/" target="_blank">GitHub</a></li>
+      <li><a href="https://t.me/" target="_blank">Telegram</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-badge">
+    <span class="pulse-dot"></span>
+    Обновлено сегодня
+  </div>
+  <h1>ИГРЫ БЕЗ<br>КОМПРОМИССОВ</h1>
+  <p>Коллекция тщательно собранных репаков и релизов. Проверено, упаковано, готово к запуску. Никакой воды — только игры.</p>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-value" id="stat-games">0</div>
+      <div class="stat-label">Игр в каталоге</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value" id="stat-downloads">0</div>
+      <div class="stat-label">Скачиваний</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value" id="stat-updates">0</div>
+      <div class="stat-label">Обновлений</div>
+    </div>
+  </div>
+</section>
+
+<section class="catalog" id="catalog">
+  <div class="section-header">
+    <h2 class="section-title">Каталог репаков</h2>
+  </div>
+  
+  <div class="controls">
+    <div class="search-box">
+      <input type="text" id="search" placeholder="Поиск по названию...">
+    </div>
+    <div class="filter-chips" id="filters">
+      <button class="chip active" data-filter="all">Все</button>
+      <button class="chip" data-filter="new">Новинки</button>
+      <button class="chip" data-filter="hot">Популярные</button>
+      <button class="chip" data-filter="update">Обновления</button>
+      <button class="chip" data-filter="rpg">RPG</button>
+      <button class="chip" data-filter="action">Action</button>
+      <button class="chip" data-filter="strategy">Стратегии</button>
+    </div>
+  </div>
+  
+  <div class="games-grid" id="games-grid"></div>
+</section>
+
+<footer id="about">
+  <div class="logo">
+    <div class="logo-icon">⚡</div>
+    REPACK VAULT
+  </div>
+  <p>Создано с любовью к играм · 2025</p>
+  <p style="font-size:12px; opacity:0.6;">GitHub Pages · HTML · CSS · JS</p>
+  <div class="disclaimer">
+    ⚠️ Все материалы представлены исключительно в ознакомительных целях. Уважайте права разработчиков и приобретайте игры в официальных магазинах.
+  </div>
+</footer>
+
+<div class="modal-overlay" id="modal">
+  <div class="modal" id="modal-content"></div>
+</div>
+
+<script>
+  // === ДАННЫЕ ИГР ===
+  // Добавляй свои репаки сюда
+  const games = [
+    {
+      id: 1,
+      title: "Cyberpunk 2077: Ultimate Edition",
+      cover: "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800&q=80",
+      size: "68.4 GB",
+      version: "2.12 + DLC",
+      date: "2025-01-15",
+      badge: "hot",
+      badgeText: "ХИТ",
+      tags: ["RPG", "Action", "Open World"],
+      categories: ["hot", "rpg", "action"],
+      downloads: 15420,
+      description: "Полное издание киберпанк-RPG от CD Projekt RED. Включает все DLC, дополнение Phantom Liberty и патч 2.12.",
+      features: [
+        "Все DLC и дополнение Phantom Liberty",
+        "Русская озвучка и текст",
+        "Встроенный мод-меню",
+        "Не требует активации",
+        "Установка за 15 минут"
+      ]
+    },
+    {
+      id: 2,
+      title: "Baldur's Gate 3",
+      cover: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=800&q=80",
+      size: "105.2 GB",
+      version: "4.1.1.4801380",
+      date: "2025-02-01",
+      badge: "new",
+      badgeText: "НОВОЕ",
+      tags: ["RPG", "Turn-based"],
+      categories: ["new", "rpg"],
+      downloads: 22150,
+      description: "Эпическая RPG от Larian Studios. Выбирай расу, класс и отправляйся в незабываемое приключение в мире Забытых Королевств.",
+      features: [
+        "Полная русская локализация",
+        "Кооператив до 4 игроков",
+        "Все патчи включены",
+        "Оптимизировано под слабые ПК",
+        "Мультиплеер через LAN"
+      ]
+    },
+    {
+      id: 3,
+      title: "Elden Ring: Shadow of the Erdtree",
+      cover: "https://images.unsplash.com/photo-1511512578047-dfb367046420?w=800&q=80",
+      size: "49.8 GB",
+      version: "1.12 + DLC",
+      date: "2024-12-20",
+      badge: "hot",
+      badgeText: "ХИТ",
+      tags: ["RPG", "Souls-like"],
+      categories: ["hot", "rpg"],
+      downloads: 18900,
+      description: "Масштабная action-RPG от FromSoftware с дополнением Shadow of the Erdtree. Открой для себя Междуземье.",
+      features: [
+        "DLC Shadow of the Erdtree",
+        "Русская озвучка",
+        "Все патчи и фиксы",
+        "Тренировочный режим",
+        "Сохранения совместимы с оригиналом"
+      ]
+    },
+    {
+      id: 4,
+      title: "Red Dead Redemption 2",
+      cover: "https://images.unsplash.com/photo-1552820728-8b83bb6b773f?w=800&q=80",
+      size: "116.5 GB",
+      version: "1.0.1491.24",
+      date: "2024-11-10",
+      badge: "update",
+      badgeText: "ОБНОВЛЕНИЕ",
+      tags: ["Action", "Open World"],
+      categories: ["update", "action"],
+      downloads: 31200,
+      description: "Эпическая история о жизни в сердце Америки. Охотник Артур Морган и банда Ван дер Линде бегут после неудачного ограбления.",
+      features: [
+        "Полная русская озвучка",
+        "Все последние патчи",
+        "Red Dead Online включён",
+        "Улучшенная производительность",
+        "Поддержка модов"
+      ]
+    },
+    {
+      id: 5,
+      title: "Civilization VII",
+      cover: "https://images.unsplash.com/photo-1551103782-8ab07afd45c1?w=800&q=80",
+      size: "22.3 GB",
+      version: "1.0.4",
+      date: "2025-02-10",
+      badge: "new",
+      badgeText: "НОВОЕ",
+      tags: ["Strategy", "Turn-based"],
+      categories: ["new", "strategy"],
+      downloads: 8750,
+      description: "Новая часть легендарной серии стратегий. Построй империю, которая выдержит испытание временем.",
+      features: [
+        "Русская локализация",
+        "Все DLC на момент релиза",
+        "Быстрая установка",
+        "Работает на слабых ПК",
+        "Сохранения совместимы"
+      ]
+    },
+    {
+      id: 6,
+      title: "Hogwarts Legacy",
+      cover: "https://images.unsplash.com/photo-1605379399642-870262d3d051?w=800&q=80",
+      size: "74.1 GB",
+      version: "1.0.3 + Update",
+      date: "2024-10-05",
+      badge: "update",
+      badgeText: "ОБНОВЛЕНИЕ",
+      tags: ["RPG", "Adventure"],
+      categories: ["update", "rpg"],
+      downloads: 14300,
+      description: "Открой для себя мир Гарри Поттера в роли студента Хогвартса конца 1800-х годов.",
+      features: [
+        "Полная русская озвучка",
+        "Все обновления включены",
+        "Оптимизация под любой ПК",
+        "Без защиты Denuvo",
+        "Быстрая установка"
+      ]
+    },
+    {
+      id: 7,
+      title: "Starfield",
+      cover: "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=800&q=80",
+      size: "125.7 GB",
+      version: "1.12.36 + Shattered Space",
+      date: "2025-01-28",
+      badge: "hot",
+      badgeText: "ХИТ",
+      tags: ["RPG", "Sci-Fi"],
+      categories: ["hot", "rpg"],
+      downloads: 12800,
+      description: "Космическая RPG от Bethesda. Исследуй более 1000 планет в поисках ответов на загадку древней материи.",
+      features: [
+        "DLC Shattered Space",
+        "Русская озвучка и текст",
+        "Все патчи включены",
+        "Оптимизация производительности",
+        "Поддержка модов"
+      ]
+    },
+    {
+      id: 8,
+      title: "Total War: Warhammer III",
+      cover: "https://images.unsplash.com/photo-1518709268805-4e9042af2176?w=800&q=80",
+      size: "98.4 GB",
+      version: "Latest + All DLC",
+      date: "2024-12-15",
+      badge: "hot",
+      badgeText: "ХИТ",
+      tags: ["Strategy", "War"],
+      categories: ["hot", "strategy"],
+      downloads: 9600,
+      description: "Эпические сражения в мире Warhammer. Командуй армиями и веди их к победе в масштабных битвах.",
+      features: [
+        "Все DLC и расы",
+        "Русская локализация",
+        "Последние патчи",
+        "Оптимизация для слабых ПК",
+        "Мультиплеер через Steam"
+      ]
+    }
+  ];
+  
+  // === РЕНДЕР КАРТОЧЕК ===
+  const grid = document.getElementById('games-grid');
+  let currentFilter = 'all';
+  let currentSearch = '';
+  
+  function renderGames() {
+    const filtered = games.filter(g => {
+      const matchFilter = currentFilter === 'all' || g.categories.includes(currentFilter);
+      const matchSearch = g.title.toLowerCase().includes(currentSearch.toLowerCase());
+      return matchFilter && matchSearch;
+    });
+    
+    if (filtered.length === 0) {
+      grid.innerHTML = `
+        <div style="grid-column: 1/-1; text-align:center; padding:60px 20px; color:var(--text-dim);">
+          <div style="font-size:48px; margin-bottom:16px;">🔍</div>
+          <h3 style="margin-bottom:8px;">Ничего не найдено</h3>
+          <p>Попробуй изменить запрос или фильтр</p>
+        </div>`;
+      return;
+    }
+    
+    grid.innerHTML = filtered.map((g, i) => `
+      <div class="game-card" data-id="${g.id}" style="animation-delay: ${i * 0.05}s">
+        <div class="game-cover" style="background-image: url('${g.cover}')">
+          <div class="game-badge ${g.badge}">${g.badgeText}</div>
+        </div>
+        <div class="game-info">
+          <div class="game-title">${g.title}</div>
+          <div class="game-meta">
+            <span>📅 ${formatDate(g.date)}</span>
+            <span>💾 ${g.size}</span>
+            <span>⬇️ ${g.downloads.toLocaleString('ru')}</span>
+          </div>
+          <div class="game-tags">
+            ${g.tags.map(t => `<span class="tag">${t}</span>`).join('')}
+          </div>
+          <div class="game-footer">
+            <div class="game-size">v${g.version}</div>
+            <button class="btn-download" onclick="event.stopPropagation(); openModal(${g.id})">
+              Подробнее →
+            </button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+    
+    document.querySelectorAll('.game-card').forEach(card => {
+      card.addEventListener('click', () => openModal(parseInt(card.dataset.id)));
+    });
+  }
+  
+  function formatDate(dateStr) {
+    const d = new Date(dateStr);
+    return d.toLocaleDateString('ru-RU', { day: '2-digit', month: 'short' });
+  }
+  
+  // === МОДАЛЬНОЕ ОКНО ===
+  const modal = document.getElementById('modal');
+  const modalContent = document.getElementById('modal-content');
+  
+  function openModal(id) {
+    const g = games.find(x => x.id === id);
+    if (!g) return;
+    
+    modalContent.innerHTML = `
+      <div class="modal-cover" style="background-image: url('${g.cover}')">
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <h2 class="modal-title">${g.title}</h2>
+        <p class="modal-subtitle">Версия ${g.version} · Обновлено ${formatDate(g.date)}</p>
+        
+        <div class="modal-info-grid">
+          <div>
+            <div class="info-item-label">Размер</div>
+            <div class="info-item-value">${g.size}</div>
+          </div>
+          <div>
+            <div class="info-item-label">Скачиваний</div>
+            <div class="info-item-value">${g.downloads.toLocaleString('ru')}</div>
+          </div>
+          <div>
+            <div class="info-item-label">Версия</div>
+            <div class="info-item-value">${g.version}</div>
+          </div>
+          <div>
+            <div class="info-item-label">Категории</div>
+            <div class="info-item-value">${g.tags.join(', ')}</div>
+          </div>
+        </div>
+        
+        <p class="modal-description">${g.description}</p>
+        
+        <div class="modal-features">
+          <h3>Что включено:</h3>
+          <ul>
+            ${g.features.map(f => `<li>${f}</li>`).join('')}
+          </ul>
+        </div>
+        
+        <div class="modal-actions">
+          <button class="btn-primary" onclick="downloadGame('${g.title}')">
+            ⬇️ Скачать (${g.size})
+          </button>
+          <button class="btn-secondary" onclick="copyLink('${g.title}')">
+            🔗 Скопировать ссылку
+          </button>
+        </div>
+      </div>
+    `;
+    
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  
+  function closeModal() {
+    modal.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+  
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeModal();
+  });
+  
+  function downloadGame(title) {
+    alert(`Ссылка на скачивание "${title}" будет добавлена позже.\n\nЗамени эту функцию на реальную ссылку в коде.`);
+  }
+  
+  function copyLink(title) {
+    navigator.clipboard.writeText(window.location.href + '#' + title.replace(/\s+/g, '-'));
+    alert('Ссылка скопирована!');
+  }
+  
+  // === ФИЛЬТРЫ И ПОИСК ===
+  document.getElementById('search').addEventListener('input', (e) => {
+    currentSearch = e.target.value;
+    renderGames();
+  });
+  
+  document.querySelectorAll('.chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      currentFilter = chip.dataset.filter;
+      renderGames();
+    });
+  });
+  
+  // === АНИМАЦИЯ СЧЁТЧИКОВ ===
+  function animateValue(el, target, duration = 1500) {
+    let start = 0;
+    const step = target / (duration / 16);
+    const timer = setInterval(() => {
+      start += step;
+      if (start >= target) {
+        el.textContent = target.toLocaleString('ru');
+        clearInterval(timer);
+      } else {
+        el.textContent = Math.floor(start).toLocaleString('ru');
+      }
+    }, 16);
+  }
+  
+  // === ИНИЦИАЛИЗАЦИЯ ===
+  renderGames();
+  
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        animateValue(document.getElementById('stat-games'), games.length);
+        animateValue(document.getElementById('stat-downloads'), 
+          games.reduce((sum, g) => sum + g.downloads, 0));
+        animateValue(document.getElementById('stat-updates'), 
+          games.filter(g => g.badge === 'update').length * 3);
+        observer.disconnect();
+      }
+    });
+  });
+  observer.observe(document.querySelector('.hero-stats'));
+</script>
+
+</body>
+</html>
